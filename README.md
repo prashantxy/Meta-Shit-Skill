@@ -82,3 +82,7 @@ The App Review, Business Verification and Human Agent material draws on the writ
 ## Contributing
 
 Hit a Meta issue this skill didn't know? Open a PR adding the symptom to `triage.md` and the details to the right reference. Keep it general: no app ids, tokens, client names or internal paths.
+
+## License
+
+[CC BY 4.0](LICENSE). Use it, change it and share it, including commercially, as long as you credit Prashant Dubey ([@prashantxy](https://github.com/prashantxy)) and link back to this repository.
