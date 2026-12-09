@@ -1,6 +1,7 @@
 ---
 name: meta-business
 description: Diagnoses and fixes Meta Business Platform integration issues the way an engineer who has shipped them in production would. Covers WhatsApp Cloud API (Embedded Signup, coexistence, webhooks, conversation routing, display names, templates, campaigns), Instagram and Messenger messaging (windows, HUMAN_AGENT), Meta App Review, Business Verification, Advanced Access and Tech Provider status, Meta Lead Ads (leadgen webhooks and sheet imports), Click-to-WhatsApp ads and insights, and the Conversions API (campaign, CTWA and lead-quality CAPI). Use when a user reports that a WhatsApp number won't connect, messages or button taps don't arrive, sends fail with a Graph error code like 131037, 131047, 132000 or 190, the Facebook login popup misbehaves, leads are missing or duplicated, CAPI events are not credited or are double counted, an app works for the team but not for clients, App Review or Business Verification was rejected, or when building or reviewing any code that talks to graph.facebook.com.
+license: CC-BY-4.0
 metadata:
   author: Prashant Dubey
   github: https://github.com/prashantxy/Meta-Shit-Skill
