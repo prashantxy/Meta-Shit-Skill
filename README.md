@@ -1,5 +1,7 @@
 # Meta-Shit-Skill
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/moralizer_19)
+
 A skill for Claude Code, Codex and other coding agents that makes them debug and build Meta Business Platform integrations like an engineer who has already been burned by them: WhatsApp Cloud API, Embedded Signup, Instagram and Messenger, Lead Ads, Click-to-WhatsApp ads, the Conversions API (CAPI), and getting through App Review and Business Verification.
 
 It's built from failure patterns that show up again and again in production Meta integrations: connect flows failing silently for weeks, button replies going to another provider because of conversation routing, sends blocked by a display name that looks approved but isn't, conversions counted several times by overlapping senders. Each one is a check the agent runs before it touches your code.
@@ -104,6 +106,10 @@ The App Review, Business Verification and Human Agent material draws on the writ
 ## Contributing
 
 Hit a Meta issue this skill didn't know? Open a PR adding the symptom to `triage.md`, the details (with an official Meta link) to the right reference, and ideally an eval case in `evals/`. Run `npm test` before you push. Keep it general: no app ids, tokens, client names or internal paths.
+
+## Support
+
+If this skill saved you a debugging session, you can [buy me a coffee](https://buymeacoffee.com/moralizer_19).
 
 ## License
 
