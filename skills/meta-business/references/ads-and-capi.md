@@ -30,7 +30,7 @@ Plan from the start to have one module own all of them. Three separate implement
 ## Sending reliably
 
 - **Outbox.** Write the CAPI event to an outbox table in the same transaction as the business change (status update, order). A sweep sends it. This survives crashes and deploys.
-- **Lock before sending.** Overlapping sweeps will send the same rows. A stress test of one implementation found events sent up to 6 times. Claim rows with `SELECT ... FOR UPDATE SKIP LOCKED` or a claim column, not by reading then updating.
+- **Lock before sending.** Overlapping sweeps will send the same rows, several times each if nothing stops them. Claim rows with `SELECT ... FOR UPDATE SKIP LOCKED` or a claim column, not by reading then updating.
 - **Cursor on (time, id).** A cursor on timestamp alone skips rows that share a timestamp at batch edges; those conversions are lost.
 - **Timeouts and limits.** Every fetch to Meta has a timeout. Background work is bounded. Retries stop after a fixed count and mark the row dead.
 - **Token failures pause sending.** On error 190 or a permission error, mark the connection disconnected and stop; don't burn retries. Tell the merchant to reconnect.
