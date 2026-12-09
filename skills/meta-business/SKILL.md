@@ -1,6 +1,6 @@
 ---
 name: meta-business
-description: Diagnoses and fixes Meta Business Platform integration issues the way an engineer who has shipped them in production would. Covers WhatsApp Cloud API (Embedded Signup, coexistence, webhooks, conversation routing, display names, templates, campaigns), Instagram and Messenger messaging, Meta Lead Ads (leadgen webhooks and sheet imports), Click-to-WhatsApp ads and insights, and the Conversions API (campaign, CTWA and lead-quality CAPI). Use when a user reports that a WhatsApp number won't connect, messages or button taps don't arrive, sends fail with a Graph error code like 131037, 131047, 132000 or 190, the Facebook login popup misbehaves, leads are missing or duplicated, CAPI events are not credited or are double counted, or when building or reviewing any code that talks to graph.facebook.com.
+description: Diagnoses and fixes Meta Business Platform integration issues the way an engineer who has shipped them in production would. Covers WhatsApp Cloud API (Embedded Signup, coexistence, webhooks, conversation routing, display names, templates, campaigns), Instagram and Messenger messaging (windows, HUMAN_AGENT), Meta App Review, Business Verification, Advanced Access and Tech Provider status, Meta Lead Ads (leadgen webhooks and sheet imports), Click-to-WhatsApp ads and insights, and the Conversions API (campaign, CTWA and lead-quality CAPI). Use when a user reports that a WhatsApp number won't connect, messages or button taps don't arrive, sends fail with a Graph error code like 131037, 131047, 132000 or 190, the Facebook login popup misbehaves, leads are missing or duplicated, CAPI events are not credited or are double counted, an app works for the team but not for clients, App Review or Business Verification was rejected, or when building or reviewing any code that talks to graph.facebook.com.
 metadata:
   author: Prashant Dubey
   github: https://github.com/prashantxy/Meta-Shit-Skill
@@ -33,8 +33,10 @@ Read the one for the surface you are working on before you change anything.
 - [references/triage.md](references/triage.md): symptom to cause, checked in order. Start here.
 - [references/whatsapp-connect.md](references/whatsapp-connect.md): Embedded Signup, coexistence, the login popup, token exchange, WABA subscription, system users.
 - [references/whatsapp-messaging.md](references/whatsapp-messaging.md): inbound webhooks, conversation routing between partners, display names, templates, campaigns, rate limits.
+- [references/instagram-messenger.md](references/instagram-messenger.md): Page and Instagram tokens, messaging windows, HUMAN_AGENT, development mode, comments.
 - [references/lead-ads.md](references/lead-ads.md): leadgen webhooks, Page tokens, Leads Access, retries, Google Sheet imports, deduplication.
 - [references/ads-and-capi.md](references/ads-and-capi.md): Click-to-WhatsApp ads, insights, and the three kinds of Conversions API events.
+- [references/app-review-and-verification.md](references/app-review-and-verification.md): the approval gates (Business Verification, App Review, Advanced Access, Tech Provider), screencasts, reading rejections.
 - [references/config-and-security.md](references/config-and-security.md): apps per environment, config drift, secrets, Graph versions, App Review, monitoring.
 - [references/error-codes.md](references/error-codes.md): Graph and WhatsApp error codes, what they mean in practice, and what to do.
 - [references/client-guides.md](references/client-guides.md): how to write the steps a merchant must do in their own Business Manager.
@@ -48,6 +50,7 @@ Read the one for the surface you are working on before you change anything.
 - **Subscriptions are lists, not toggles.** Subscribing a Page to `leadgen` with a call that sets `subscribed_fields` can drop the fields that were already there. Read, merge, then write.
 - **Every CAPI event has an `event_id`.** Deduplication is the only thing between a retry and a doubled conversion count. Hash match keys (email, phone) with SHA-256 after normalizing them.
 - **Pin one Graph API version in one setting.** Two services on two versions drift apart quietly. Upgrading the version is rarely the fix for a login or popup problem; rule it out fast and move on.
+- **Works for us, fails for clients means a gate, not a bug.** Repeat the call as a client account with no role on the app. If it fails only there, look at Advanced Access, Business Verification and app mode before code.
 - **Measure connects.** A connect flow can fail for 90% of merchants for weeks if nobody counts successes. Track started, succeeded, failed with reason, and timed out.
 
 ## Do not
