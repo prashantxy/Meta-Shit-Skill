@@ -65,10 +65,15 @@ our instagram_business_basic review was rejected twice, what's wrong?
 | [lead-ads.md](skills/meta-business/references/lead-ads.md) | Leadgen webhooks, Page subscriptions, Leads Access, sheet imports |
 | [ads-and-capi.md](skills/meta-business/references/ads-and-capi.md) | CTWA ads, insights, campaign / CTWA / lead-quality CAPI, outbox |
 | [config-and-security.md](skills/meta-business/references/config-and-security.md) | Apps per environment, drift, secrets, Graph versions, App Review, monitoring |
-| [error-codes.md](skills/meta-business/references/error-codes.md) | Graph and WhatsApp error codes and what to do |
+| [error-codes.md](skills/meta-business/references/error-codes.md) | Graph, login, rate-limit, WhatsApp, Messenger and Instagram error codes, and what to do |
 | [client-guides.md](skills/meta-business/references/client-guides.md) | Writing fix-it steps for merchants |
+| [meta-docs.md](skills/meta-business/references/meta-docs.md) | Index of Meta's official docs by topic, and how agents should read them |
 
 An MCP server with Graph API diagnostics (read subscriptions, name status, token scopes, routing hints) is planned.
+
+## Sources
+
+Every reference was checked against Meta's official developer documentation in December 2026 and ends with links to the pages it relies on. Meta changes limits, prices and versions often; the skill tells the agent to re-check the official page whenever a fact decides the fix.
 
 ## Credits
 
