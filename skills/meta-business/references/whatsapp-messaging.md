@@ -21,15 +21,15 @@ The sharper tell: **status webhooks (sent, delivered, read) for your own sends s
 
 Before blaming routing, rule out your side in one pass: the webhook verifies signatures on the raw body; the inbound filter keeps `button` and `interactive` types, not only `text`; non-2xx responses are logged with the body; `GET /{waba-id}/subscribed_apps` lists your app; `GET /{phone-number-id}?fields=webhook_configuration` shows where Meta sends this number's events. If all of that is clean, it's routing.
 
-From a real incident: a merchant's cash-on-delivery confirmation template had "Confirm" and "Cancel" buttons. Taps never arrived. The number was also connected to an SMS/WhatsApp vendor that was primary for every message type, so every reply went to the vendor. The fix was in the merchant's Business settings, not in code:
+A typical case: a business sends an order-confirmation template with "Confirm" and "Cancel" buttons, and the taps never arrive. The number is also connected to another messaging provider that is primary for every conversation type, so every reply goes there. The fix is in the business's own settings, not in code:
 
-1. The business admin opens conversation routing for the number and makes your app primary. Meta may require two-factor authentication on the admin's account first: even a "Full access" role was blocked until it was on.
+1. The business admin opens conversation routing for the number and makes your app primary. Meta may require two-factor authentication on the admin's account first, even for someone with full access.
    - In WhatsApp Manager the same number can show up under two messaging accounts, one per partner. That's normal; routing picks which one receives inbound messages.
-   - Meta may refuse to remove the old partner outright. You don't need to remove it; changing the primary is enough. Whether to drop the other vendor is the merchant's call.
+   - Meta may refuse to remove the old partner outright. You don't need to remove it; changing the primary is enough. Whether to drop the other provider is the business's call.
 2. New conversations route to you at once. Existing conversations can keep going to the old partner until they go idle. Tell the merchant to expect a short overlap.
 3. If calls are also routed, they move too. Tell the merchant.
 
-Once taps arrive, check what they trigger. In the same incident a second bug hid behind the first: the confirm button's automation added a CRM tag by **name**, but the tag action only looked tags up by id and never created a missing one, so every confirmed order failed with "tag not found". Button payloads and template automations deserve the same end-to-end test as the send itself: tap the real button on a real phone and follow it into the CRM.
+Once taps arrive, check what they trigger. A second bug often hides behind the first: for example, a button's automation refers to a CRM tag or stage by **name** while the action only looks records up by id and never creates a missing one, so every tap fails with "not found". Button payloads and template automations deserve the same end-to-end test as the send itself: tap the real button on a real phone and follow it into the CRM.
 
 When offboarding a connection, check whether another active connection uses the same WABA before calling `DELETE /{waba-id}/subscribed_apps`. Otherwise removing one connection silently breaks the other.
 
