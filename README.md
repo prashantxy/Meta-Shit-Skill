@@ -2,7 +2,7 @@
 
 A skill for Claude Code, Codex and other coding agents that makes them debug and build Meta Business Platform integrations like an engineer who has already been burned by them: WhatsApp Cloud API, Embedded Signup, Instagram and Messenger, Lead Ads, Click-to-WhatsApp ads, the Conversions API (CAPI), and getting through App Review and Business Verification.
 
-It comes from running a multi-tenant Meta integration in production: connects that failed for 46 of 50 merchants unnoticed, button taps that went to another vendor because of conversation routing, sends blocked by a display name that looked approved but wasn't, CAPI events sent six times by overlapping sweeps. Each lesson is now a check the agent runs before it touches your code.
+It's built from failure patterns that show up again and again in production Meta integrations: connect flows failing silently for weeks, button replies going to another provider because of conversation routing, sends blocked by a display name that looks approved but isn't, conversions counted several times by overlapping senders. Each one is a check the agent runs before it touches your code.
 
 ## Install
 
