@@ -9,7 +9,7 @@ The goal is usually: a lead submitted on a Facebook or Instagram lead form reach
 | Google Sheet | Meta's native integration (or Zapier etc.) writes leads to a sheet; you poll it or use Drive push notifications | About a minute | Ships without Meta App Review; good first phase |
 | Direct webhook | Meta sends a `leadgen` webhook; you fetch the lead from the Graph API | About a second | Needs App Review for `leads_retrieval` and Page permissions |
 
-Shipping the sheet path first, then the direct path, worked well: merchants get leads in the CRM while App Review runs.
+A good order is the sheet path first, then the direct path: businesses get leads in the CRM while App Review runs.
 
 ## Direct webhook
 
@@ -48,10 +48,10 @@ Use Meta's Lead Ads Testing Tool to create test leads on a Page you admin. Run y
 
 ## Data model notes
 
-- If "lead" already means something in your codebase (often a customer), name these `InboundLead` / `InboundLeadSource` to avoid confusion.
+- If "lead" already means something in your codebase (often a customer), give Meta leads and their sources distinct names (for example "inbound lead") to avoid confusion.
 - Each inbound lead should find or create the customer by normalized phone or email, respect erasure requests, and log an activity so sales sees it in the timeline.
 - Keep the raw `field_data` as received. Form questions change; your mapping will be wrong one day and you'll want the original.
 
 ## Live updates
 
-Push new leads to the open CRM page (Redis pub/sub to server-sent events works well). Gate connect and settings behind a feature flag while App Review is pending, but keep the webhook and sweeps ungated so nothing is dropped.
+Push new leads to the open CRM page (for example pub/sub feeding server-sent events). Gate connect and settings behind a feature flag while App Review is pending, but keep the webhook and sweeps ungated so nothing is dropped.
