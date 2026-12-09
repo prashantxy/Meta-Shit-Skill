@@ -1,0 +1,6 @@
+{
+  "name": "prashantxy",
+  "description": "Skills for coding agents from production work on the Meta Business Platform",
+  "owner": { "name": "Prashant Dubey" },
+  "plugins": [{ "name": "meta-business", "source": "./", "description": "Diagnoses and fixes Meta Business integration issues: WhatsApp, Instagram, Messenger, Lead Ads, ads and CAPI" }]
+}

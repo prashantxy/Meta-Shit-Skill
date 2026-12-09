@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meta Business"
+  short_description: "Diagnose and fix Meta Business Platform integration issues"
+  default_prompt: "Use $meta-business to find why this Meta integration is failing and fix it."
