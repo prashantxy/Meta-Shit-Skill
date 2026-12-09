@@ -27,10 +27,10 @@
 The popup is the most fragile part, and its failures look like Meta bugs.
 
 - **Wrong app or config id.** The login config id must belong to the app id the SDK was initialised with, and that app must be the one the backend exchanges against. Audit `.env` examples too: a staging example pointing at production ids gets copied into real config.
-- **`forced_account_switch` or landing on the Facebook home page.** Seen when the browser is logged into a different Facebook profile than the one with access to the business, and when the popup loses its connection to the opener. Check, in order: a clean browser profile logged into the right account; that `FB.login` runs directly inside the click handler (not after an `await`); the page's `Cross-Origin-Opener-Policy` (use `same-origin-allow-popups`, not `same-origin`); third-party cookie blocking. Upgrading the Graph API version did not change this behaviour; rule it out quickly.
+- **`forced_account_switch` or landing on the Facebook home page.** Seen when the browser is logged into a different Facebook profile than the one with access to the business, and when the popup loses its connection to the opener. Check, in order: a clean browser profile logged into the right account; that `FB.login` runs directly inside the click handler (not after an `await`); the page's `Cross-Origin-Opener-Policy` (use `same-origin-allow-popups`, not `same-origin`); third-party cookie blocking. Upgrading the Graph API version rarely changes this behaviour; rule it out quickly.
 - **Timeouts.** Merchants take minutes in the popup: picking a business, creating a WABA, verifying a number by SMS. A 2-minute frontend timeout kills real connects. Use a long timeout, or none, and rely on the popup's close and message events.
 - **Looks like an iframe.** Support reports often say "the embedded window"; it is the popup. Ask for a screen recording.
 
 ## Measure it
 
-Track connect started, succeeded, failed with reason and timed out, per environment. In one production audit only 4 of 50 WhatsApp connects over two weeks succeeded, and nobody knew, because nothing counted them. Alert on success rate.
+Track connect started, succeeded, failed with reason and timed out, per environment. Without this, a connect flow can fail for most businesses for weeks before anyone notices, because nothing counts successes. Alert on success rate.
