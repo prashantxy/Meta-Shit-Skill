@@ -21,6 +21,7 @@ The rule that saves the most time: **most "bugs" are settings in Meta, not code.
    - The ids involved: WABA id, phone number id, Page id, ad account id, dataset (pixel) id, form id.
    - When it last worked, and what changed since (a deploy, a Graph version bump, a new partner, a new number).
 2. **Triage.** Match the symptom in [references/triage.md](references/triage.md). It maps each common symptom to its likely causes in the order to check them. Error codes are in [references/error-codes.md](references/error-codes.md).
+   - Meta changes limits, prices, versions and codes several times a year. When a fact decides the fix (a limit, a deadline, a field name), fetch the official page from [references/meta-docs.md](references/meta-docs.md) and check it. Append `.md` to any `developers.facebook.com/documentation/...` URL to get readable markdown.
 3. **Verify on Meta's side.** Read the live state with Graph API calls before touching code. The calls for each surface are in the reference for that surface. Never print or paste a token, app secret or system user token in output; show the first 6 characters at most, and compare secrets by hash.
 4. **Find the cause.** Say what is wrong in one sentence, with the evidence (the API response, the log line, the setting). If it is a Meta-side setting the merchant must change, say so plainly and write them the steps; don't patch around it in code.
 5. **Fix.** Make the smallest change that removes the cause. Add the check that would have caught it (a log line, a metric, a validation at connect time).
@@ -40,6 +41,7 @@ Read the one for the surface you are working on before you change anything.
 - [references/config-and-security.md](references/config-and-security.md): apps per environment, config drift, secrets, Graph versions, App Review, monitoring.
 - [references/error-codes.md](references/error-codes.md): Graph and WhatsApp error codes, what they mean in practice, and what to do.
 - [references/client-guides.md](references/client-guides.md): how to write the steps a merchant must do in their own Business Manager.
+- [references/meta-docs.md](references/meta-docs.md): index of Meta's official docs by topic, and how to read them as an agent.
 
 ## Principles
 
@@ -47,9 +49,9 @@ Read the one for the surface you are working on before you change anything.
 - **Acknowledge webhooks only after the event is safe.** Persist the raw event (or publish it to your queue) *before* returning 200. If you return 200 and then lose it, Meta will never retry and the message is gone without a trace.
 - **Verify the signature on the raw body.** `X-Hub-Signature-256` is an HMAC-SHA256 of the exact bytes Meta sent, keyed by the app secret. Parsing JSON first and re-serializing breaks it.
 - **Our token for our assets, the merchant's token for their money.** Channel messaging can run on your system user. Ads must run on the merchant's own `ads_management` grant; never spend an ad budget with your platform's token.
-- **Subscriptions are lists, not toggles.** Subscribing a Page to `leadgen` with a call that sets `subscribed_fields` can drop the fields that were already there. Read, merge, then write.
+- **Treat subscriptions as lists.** Meta doesn't document whether `POST /{page-id}/subscribed_apps` replaces or merges `subscribed_fields`. Read the current fields, send the full union, then read again to confirm.
 - **Every CAPI event has an `event_id`.** Deduplication is the only thing between a retry and a doubled conversion count. Hash match keys (email, phone) with SHA-256 after normalizing them.
-- **Pin one Graph API version in one setting.** Two services on two versions drift apart quietly. Upgrading the version is rarely the fix for a login or popup problem; rule it out fast and move on.
+- **Pin one Graph API version in one setting.** Two services on two versions drift apart quietly, and when a pinned version expires Meta silently serves the next oldest one. Upgrading the version is rarely the fix for a login or popup problem; rule it out fast and move on.
 - **Works for us, fails for clients means a gate, not a bug.** Repeat the call as a client account with no role on the app. If it fails only there, look at Advanced Access, Business Verification and app mode before code.
 - **Measure connects.** A connect flow can fail for 90% of merchants for weeks if nobody counts successes. Track started, succeeded, failed with reason, and timed out.
 
@@ -58,7 +60,8 @@ Read the one for the surface you are working on before you change anything.
 - Do not tell the user a send works because the API returned 200. For WhatsApp, a 200 means accepted; delivery comes later as a status webhook, and failures arrive there too.
 - Do not assume a display name shown in WhatsApp Manager is approved. Read `name_status`.
 - Do not assume your webhook receives replies because your sends work. Routing decides who receives inbound messages.
-- Do not retry a send that failed with a policy or quality error (131049, 131048, 368). Retrying makes it worse.
+- Do not retry a send that failed with a policy or quality error (131049, 131048, 131064, 368). Retrying makes it worse.
+- Do not trust numbers from memory or old blog posts for limits, pricing windows or versions. Check the date on the official page.
 - Do not log full tokens, app secrets, or unhashed customer phone numbers and emails.
 - Do not "fix" a Meta-side setting by working around it in code. Write the merchant the steps.
 
@@ -73,6 +76,7 @@ When building or reviewing a Meta integration, every box should be true:
 - [ ] Connect flow subscribes the app to the WABA (`subscribed_apps`) and fails loudly if that fails
 - [ ] System user is assigned to the WABA, with the id set in every environment
 - [ ] Tokens are stored encrypted; secrets live in a secret manager, not in a values file
+- [ ] Require App Secret is on and every server call sends `appsecret_proof`
 - [ ] One Graph API version setting shared by every service
 - [ ] Ads calls use the merchant's token; messaging uses the platform's
 - [ ] Every CAPI event has an `event_id`, hashed match keys, and an outbox or retry with a limit
