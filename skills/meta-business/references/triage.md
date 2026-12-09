@@ -17,7 +17,8 @@ Check causes in the order listed. The first ones are the most common and the che
 | Symptom | Likely causes, in order | How to check |
 |---|---|---|
 | Every send fails with 131037 | Display name not approved; business portfolio onboarding unfinished so the name never saved; Meta-provided test number with stricter rules | `GET /{phone-number-id}?fields=verified_name,name_status` ([whatsapp-messaging.md](whatsapp-messaging.md)) |
-| Sends work, but customer replies and button taps never arrive | Another partner (BSP) is primary in conversation routing; app not subscribed to the WABA; webhook returning errors so Meta gave up | Business settings → WhatsApp accounts → conversation routing; `GET /{waba-id}/subscribed_apps`; webhook logs |
+| Sends work, but customer replies and button taps never arrive | Another partner (BSP) is primary in conversation routing; app not subscribed to the WABA; webhook returning errors so Meta gave up | If read/delivered statuses for your sends still arrive but replies don't, it's routing. Business settings → WhatsApp accounts → conversation routing; `GET /{waba-id}/subscribed_apps`; webhook logs |
+| Taps arrive but the automation behind them fails | The action looks up records (tags, stages) by id while the template sends names | Tap the real button on a phone and follow it into the CRM |
 | Some replies arrive, some don't | Routing changed recently and old conversations still go to the previous partner until idle; queue publish failing after a 200 | Compare by conversation start time; count queue publish errors |
 | Free-form message fails with 131047 | Outside the 24-hour customer service window | Send an approved template instead |
 | Template send fails with 132000 / 132001 / 132012 | Parameter count or format mismatch; template name or language wrong or not approved; parameter type mismatch | `GET /{waba-id}/message_templates?name=...`, compare components with the payload |
@@ -43,6 +44,23 @@ Check causes in the order listed. The first ones are the most common and the che
 | Events received but not attributed | Missing or unhashed match keys; wrong `action_source`; CTWA events without `ctwa_clid`; lead events with a string or rounded `lead_id` | Events Manager diagnostics; Test Events with a test code |
 | Some stage changes never sent | Batch cursor skipping rows with equal timestamps at batch edges | Cursor on (timestamp, id), not timestamp alone |
 | Ads calls fail with permission errors | Using the platform token instead of the merchant's `ads_management` grant; ad account not shared | `GET /debug_token` on the token in use |
+
+## Instagram and Messenger
+
+| Symptom | Likely causes, in order | How to check |
+|---|---|---|
+| Real DMs never arrive, test ones do | App in development mode; Page not subscribed to `messages`; permission only has Standard Access | App mode in the dashboard; `GET /{page-id}/subscribed_apps` ([instagram-messenger.md](instagram-messenger.md)) |
+| `(#10) This message is sent outside of allowed window` | Reply more than 24 hours after the user's last message | Reply sooner, or use `HUMAN_AGENT` for human replies within 7 days (needs review) |
+| Code 10 / 200-series on Instagram only | Mixing Instagram Login and Facebook Login flows; account not linked to the Page | Check which API flavour the token came from |
+
+## App Review and access
+
+| Symptom | Likely causes, in order | How to check |
+|---|---|---|
+| Works for your team, fails for every client | Permission has only Standard Access; Business Verification incomplete; app not live; not upgraded to Tech Provider | Repeat the call as a client with no role on the app ([app-review-and-verification.md](app-review-and-verification.md)) |
+| Works for most clients, fails for one | That client's asset isn't shared with the token's user or system user; their portfolio is restricted | `GET /debug_token`; the client's Business settings |
+| App Review rejected | Screencast doesn't show login → consent → visible result; reviewer couldn't log in; permission not visibly used; vague use case; privacy policy | Line up permission, use case, screencast and reviewer note; fix all gaps in one resubmit |
+| Business Verification rejected | Legal name, documents, website and phone tell different stories; submitter not authorized | Compare every field against the documents |
 
 ## Anything, after a deploy or config change
 
