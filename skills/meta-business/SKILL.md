@@ -8,7 +8,7 @@ metadata:
 
 # Meta Business
 
-Meta is usually the biggest outside dependency of any product that sells through WhatsApp, Instagram or Messenger, and the hardest to debug, because half of the state lives in Meta's dashboards where code can't see it. This skill encodes what was learned running a multi-tenant Meta integration in production: the incidents, their real causes, and the checks that find them fast.
+Meta is usually the biggest outside dependency of any product that sells through WhatsApp, Instagram or Messenger, and the hardest to debug, because half of the state lives in Meta's dashboards where code can't see it. This skill collects the failure patterns that keep recurring in production Meta integrations, their real causes, and the checks that find them fast.
 
 The rule that saves the most time: **most "bugs" are settings in Meta, not code.** A send that fails, a reply that never arrives or a popup that goes nowhere is more often a routing choice, an unapproved display name, an unfinished business portfolio or a wrong app id than a line of code. Check Meta's side before rewriting yours.
 
