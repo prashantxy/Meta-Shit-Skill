@@ -1,6 +1,6 @@
 # Meta-Shit-Skill
 
-A skill for Claude Code, Codex and other coding agents that makes them debug and build Meta Business Platform integrations like an engineer who has already been burned by them: WhatsApp Cloud API, Embedded Signup, Instagram and Messenger, Lead Ads, Click-to-WhatsApp ads and the Conversions API (CAPI).
+A skill for Claude Code, Codex and other coding agents that makes them debug and build Meta Business Platform integrations like an engineer who has already been burned by them: WhatsApp Cloud API, Embedded Signup, Instagram and Messenger, Lead Ads, Click-to-WhatsApp ads, the Conversions API (CAPI), and getting through App Review and Business Verification.
 
 It comes from running a multi-tenant Meta integration in production: connects that failed for 46 of 50 merchants unnoticed, button taps that went to another vendor because of conversation routing, sends blocked by a display name that looked approved but wasn't, CAPI events sent six times by overlapping sweeps. Each lesson is now a check the agent runs before it touches your code.
 
@@ -41,6 +41,7 @@ Type `/meta-business` with the problem, or just describe it and the agent picks 
 /meta-business our webhook never gets button replies but sends work
 /meta-business review our Lead Ads webhook and CAPI sender
 why does the Facebook connect popup land on the home page?
+our instagram_business_basic review was rejected twice, what's wrong?
 ```
 
 ## What it does
@@ -59,6 +60,8 @@ why does the Facebook connect popup land on the home page?
 | [triage.md](skills/meta-business/references/triage.md) | Symptom → causes → how to check |
 | [whatsapp-connect.md](skills/meta-business/references/whatsapp-connect.md) | Embedded Signup, coexistence, the login popup, WABA subscription |
 | [whatsapp-messaging.md](skills/meta-business/references/whatsapp-messaging.md) | Webhooks, conversation routing, display names, templates, rate limits |
+| [instagram-messenger.md](skills/meta-business/references/instagram-messenger.md) | Page and Instagram tokens, messaging windows, HUMAN_AGENT, development mode |
+| [app-review-and-verification.md](skills/meta-business/references/app-review-and-verification.md) | Business Verification, App Review, Advanced Access, Tech Provider, screencasts, rejections |
 | [lead-ads.md](skills/meta-business/references/lead-ads.md) | Leadgen webhooks, Page subscriptions, Leads Access, sheet imports |
 | [ads-and-capi.md](skills/meta-business/references/ads-and-capi.md) | CTWA ads, insights, campaign / CTWA / lead-quality CAPI, outbox |
 | [config-and-security.md](skills/meta-business/references/config-and-security.md) | Apps per environment, drift, secrets, Graph versions, App Review, monitoring |
@@ -66,6 +69,10 @@ why does the Facebook connect popup land on the home page?
 | [client-guides.md](skills/meta-business/references/client-guides.md) | Writing fix-it steps for merchants |
 
 An MCP server with Graph API diagnostics (read subscriptions, name status, token scopes, routing hints) is planned.
+
+## Credits
+
+The App Review, Business Verification and Human Agent material draws on the write-ups of [Saurabh Dhar](https://www.saurabhdhar.com/blog), paraphrased and linked from [app-review-and-verification.md](skills/meta-business/references/app-review-and-verification.md). Everything else comes from production incidents.
 
 ## Contributing
 
