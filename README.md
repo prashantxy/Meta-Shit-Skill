@@ -77,8 +77,6 @@ our instagram_business_basic review was rejected twice, what's wrong?
 | [client-guides.md](skills/meta-business/references/client-guides.md) | Writing fix-it steps for merchants |
 | [meta-docs.md](skills/meta-business/references/meta-docs.md) | Index of Meta's official docs by topic, and how agents should read them |
 
-An MCP server with Graph API diagnostics (read subscriptions, name status, token scopes, routing hints) is planned.
-
 ## Testing
 
 Structure checks, free and fast (Node 20+, no dependencies): manifests, frontmatter, every link, official sources in each reference, a secret scan, and that examples and evals stay in sync.
