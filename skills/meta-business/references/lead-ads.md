@@ -27,6 +27,8 @@ Shipping the sheet path first, then the direct path, worked well: merchants get 
 3. Retry failed fetches with backoff (for example 1, 5, 15, 60, 180 minutes), then mark the event dead and alert. Run a reconcile sweep every few minutes that picks up anything stuck.
 4. Make sure the sweep is actually scheduled in every environment. A sweep that exists in code but has no schedule row means retries silently never run.
 5. Unique key on `leadgen_id`. Upsert, don't insert.
+6. Classify Graph errors once, in the client: 190, 10 and the 200-series mean the connection needs reconnecting, so mark the source disconnected and stop retrying; everything else is retryable. A sweep that keeps retrying a dead token burns rate limit and hides the real problem.
+7. Don't let a "dev mode" shortcut skip signature verification in any shared environment. A guard that accepts unsigned webhooks locally ends up deployed somewhere.
 
 ### Testing
 
@@ -40,6 +42,9 @@ Use Meta's Lead Ads Testing Tool to create test leads on a Page you admin. Run y
 - Pasting or re-exporting the same lead id should update the lead, not create a new one.
 - The Google Picker may list files the connected account can't open if the user picked a different Google account; let them switch accounts explicitly.
 - Drive push notifications need a public HTTPS webhook; fall back to polling when it isn't configured.
+- Show "rows updated existing leads" separately from "new leads" in the sync status. A merchant who re-pastes rows sees the count not go up and reports the sync as broken.
+- If the Picker lists sheets but none can be selected, the OAuth token and the Picker's `appId` / API key probably come from different Google Cloud projects, or the dialog silently reused an old Google connection from another account. Ask for `prompt: 'select_account consent'` and offer "use a different account".
+- Meta's own sheet export prefixes some values (`p:` for phone, `l:` for lead id and similar). Strip them in the mapper. When a row has no lead id, derive a stable key (a hash of the row's identifying fields) so re-imports still deduplicate.
 
 ## Data model notes
 
