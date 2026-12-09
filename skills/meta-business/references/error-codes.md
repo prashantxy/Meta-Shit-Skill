@@ -13,6 +13,14 @@ Meta's codes and wording change. Treat this as a starting map and confirm agains
 | 190 | Access token expired, revoked or invalid (subcodes 458, 460, 463, 467 say why) | Mark the connection disconnected; ask the user to reconnect; don't retry |
 | 368 | Temporarily blocked for policy | Stop; don't retry; check Business Support Home |
 
+## Messenger and Instagram
+
+| Code / message | Means | Do |
+|---|---|---|
+| `(#10) This message is sent outside of allowed window` | Reply after the 24-hour window without an allowed tag | Reply within 24 hours; `HUMAN_AGENT` for human replies within 7 days (needs review) |
+| 10 / 200-series on a client's Page or account | Permission lacks Advanced Access, or the asset isn't granted to your app | See [app-review-and-verification.md](app-review-and-verification.md) |
+| 551 | The person isn't available right now (blocked or deactivated) | Don't retry |
+
 ## WhatsApp Cloud API
 
 | Code | Means | Do |
