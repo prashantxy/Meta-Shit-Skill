@@ -35,6 +35,9 @@ Plan from the start to have one module own all of them. Three separate implement
 - **Timeouts and limits.** Every fetch to Meta has a timeout. Background work is bounded. Retries stop after a fixed count and mark the row dead.
 - **Token failures pause sending.** On error 190 or a permission error, mark the connection disconnected and stop; don't burn retries. Tell the merchant to reconnect.
 - **Backfill carefully.** Meta rejects events too far in the past (the window is days, not months). Cap backfills and don't replay history on every deploy.
+- **Store when the status changed.** A backfill can only send the right `event_time` if you kept a `status_changed_at`. Without it you send "now", and Meta credits the wrong day.
+- **Changing the stage mapping must not replay history.** When a merchant remaps which CRM stage counts as "qualified", send only changes from then on.
+- **Stress-test the sender before launch.** Run several sweeps at once against a fake Meta endpoint, move a few hundred leads in one bulk action, and count events per `event_id`. Both the duplicate-send and the batch-edge bugs above only showed up this way.
 - **Test event codes apply only to test sends.** Never leave one set in production config; those events don't count.
 
 ## Website pixel
