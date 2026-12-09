@@ -44,6 +44,14 @@ why does the Facebook connect popup land on the home page?
 our instagram_business_basic review was rejected twice, what's wrong?
 ```
 
+## Examples
+
+[`examples/`](examples) has four pieces of deliberately buggy integration code (a WhatsApp webhook, an Embedded Signup connect flow, a Conversions API sender, a Lead Ads webhook), each with the symptom a user would report and an answer key, plus [eight no-code use cases](examples/use-cases.md): error 131037, replies not arriving, works-for-us-fails-for-clients, App Review rejections, leads that stopped, a rising WhatsApp bill, double-counted conversions and retired Messenger tags.
+
+```
+/meta-business review examples/whatsapp-webhook/webhook.js — customers' button taps never reach us
+```
+
 ## What it does
 
 - **Intake.** Asks for the surface, environment, app ids, the exact Graph error and the asset ids before guessing.
@@ -71,6 +79,22 @@ our instagram_business_basic review was rejected twice, what's wrong?
 
 An MCP server with Graph API diagnostics (read subscriptions, name status, token scopes, routing hints) is planned.
 
+## Testing
+
+Structure checks, free and fast (Node 20+, no dependencies): manifests, frontmatter, every link, official sources in each reference, a secret scan, and that examples and evals stay in sync.
+
+```bash
+npm test
+```
+
+Behaviour evals with `claude plugin eval` (Claude Code 2.1.269+): 12 cases in [`evals/`](evals), one per use case and per code example. Each checks that the skill fired, has an LLM judge score the answer against the answer key, and checks for the facts a correct answer must state. A case costs roughly $0.10 to $0.25 per run.
+
+```bash
+claude plugin eval .                                  # all cases, with and without the plugin
+claude plugin eval . --case review-capi-sender --runs 1 --ablation none
+claude plugin eval . --tag use-case
+```
+
 ## Sources
 
 Every reference was checked against Meta's official developer documentation in December 2026 and ends with links to the pages it relies on. Meta changes limits, prices and versions often; the skill tells the agent to re-check the official page whenever a fact decides the fix.
@@ -81,7 +105,7 @@ The App Review, Business Verification and Human Agent material draws on the writ
 
 ## Contributing
 
-Hit a Meta issue this skill didn't know? Open a PR adding the symptom to `triage.md` and the details to the right reference. Keep it general: no app ids, tokens, client names or internal paths.
+Hit a Meta issue this skill didn't know? Open a PR adding the symptom to `triage.md`, the details (with an official Meta link) to the right reference, and ideally an eval case in `evals/`. Run `npm test` before you push. Keep it general: no app ids, tokens, client names or internal paths.
 
 ## License
 
