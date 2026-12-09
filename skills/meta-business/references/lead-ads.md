@@ -23,7 +23,7 @@ A good order is the sheet path first, then the direct path: businesses get leads
 ### Connecting a Page
 
 1. The merchant logs in with Facebook. Exchange the user token for a long-lived one, then read Page tokens with `GET /me/accounts`. Store Page tokens encrypted.
-2. Subscribe the Page: `POST /{page-id}/subscribed_apps` with `subscribed_fields`. **This call sets the list.** Read the current fields with `GET /{page-id}/subscribed_apps` first and send the union, or you will drop the Page's other subscriptions (messages, feed) and break features another part of your product depends on.
+2. Subscribe the Page: `POST /{page-id}/subscribed_apps?subscribed_fields=leadgen` with the Page token. Meta's docs don't say whether this replaces or merges the fields already subscribed for your app, so treat it as replacing: `GET /{page-id}/subscribed_apps` first, send the union (`leadgen,messages,feed,...`), then GET again to confirm. Otherwise you can drop the Page's other subscriptions and break features another part of your product depends on.
 3. Check Leads Access (Business settings → Integrations → Leads access). By default every Page admin has leads access. Once a business customizes it, **no CRM gets new-lead notifications until it is assigned**, and fetches fail for token holders who lack leads access. Only people with full control of the business portfolio can change it. This is the first thing to check when leads stop after a client "tidied up" their Business settings.
 4. Your app's webhook settings must include the `page` object with the `leadgen` field.
 
