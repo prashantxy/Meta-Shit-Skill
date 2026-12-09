@@ -1,0 +1,12 @@
+{
+  "name": "meta-shit-skill",
+  "private": true,
+  "type": "module",
+  "description": "Checks for the meta-business skill",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "eval": "claude plugin eval .",
+    "validate": "claude plugin validate ."
+  },
+  "license": "CC-BY-4.0"
+}
