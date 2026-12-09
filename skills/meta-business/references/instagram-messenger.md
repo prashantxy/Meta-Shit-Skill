@@ -27,5 +27,5 @@ An unpublished app only receives webhooks for people with a role on the app (and
 
 ## Debugging tips
 
-- Use your analytics to line up a merchant's support session with backend events. In one connect investigation, a burst of Messenger "cancelled" login events in a 20-minute window matched the screen share exactly, which confirmed the popup failure was on the merchant's side of the login, not in the code exchange.
+- Use your analytics to line up a merchant's support session with backend events. A burst of "cancelled" login events during the exact window of a screen share tells you the failure is inside Meta's login popup, not in your code exchange.
 - Instagram "the account isn't connected" during review usually means the UI never shows which account is connected. Show "Connected as @handle".
