@@ -18,6 +18,17 @@ CAPI tells Meta what happened after an ad or message so Meta credits the right a
 - **Hashing.** SHA-256 after normalizing: `em` trimmed and lowercased; `ph` digits only, no leading zeros, always with country code (`(650)555-1212` → `16505551212`); `fn`, `ln`, `ct`, `st` (2-letter, lowercase), `zp` (US: first 5 digits), `country` (ISO alpha-2, lowercase), `db`, `ge`. `external_id` hashing is recommended. **Never hash** `client_ip_address`, `client_user_agent`, `fbc`, `fbp`, `lead_id`, `ctwa_clid`, `page_id`, `page_scoped_user_id`, `ig_account_id`, `ig_sid`.
 - **Deduplication.** Meta deduplicates a pixel event and a server event when the pixel's `eventID` equals the server's `event_id` and the event names match, within **48 hours** of the first one. Server-only retries rely on `event_id` too.
 - Check setup in Events Manager → your dataset → Test Events (it gives the `test_event_code`). Event Match Quality (0–10) is shown for web events and readable via the Dataset Quality API.
+- The Test Events tab only lists events that arrive while it's open, and the Overview date range may stop before today. "Nothing in Events Manager" right after a send is often just the view.
+- A single error code 2 (temporary) on a first send is retryable; don't treat it as a setup failure.
+
+## Test datasets
+
+Test events can't be deleted, so never test against a live pixel or dataset.
+
+- Create a separate dataset: Events Manager → **Connect data** → **Web** → create a new dataset. Skip CRM partner wizards and close the pixel / tag setup if your server sends events itself.
+- **Untick "Connect all new and existing datasets…"** when linking it. Left ticked, it changes the business's live datasets too.
+- Link it to one ad account. Dataset pickers that list datasets through ad accounts won't show a dataset with no ad account.
+- A test that only uses "send test event" doesn't prove the real path. Also check that an actual CRM stage change produces an event on its own.
 
 ## The three kinds of CAPI you'll end up with
 

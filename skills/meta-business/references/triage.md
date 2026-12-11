@@ -38,6 +38,10 @@ Check causes in the order listed. Facts behind each row, with links to Meta's do
 |---|---|---|
 | No leadgen webhooks at all | Leads access customized and your app not assigned (no CRM gets leads until assigned); Page not subscribed to `leadgen`; app not subscribed to the `page` object's `leadgen` field; app in development mode (only dashboard test webhooks) | `GET /{page-id}/subscribed_apps`; app webhook settings; Leads Access Manager in Business settings ([lead-ads.md](lead-ads.md)) |
 | Webhook arrives, lead fetch fails | Token holder can't advertise on the Page or ad account, or lacks leads access; token missing `leads_retrieval`; token invalidated | `GET /debug_token`; check the person's Page tasks and leads access |
+| Every Page shows 0 forms at connect | `leadgen_forms` returned #200 because `pages_manage_ads` wasn't granted | Check the login config's permissions and the scopes your code requests ([lead-ads.md](lead-ads.md)) |
+| `leads_retrieval` missing from the login configuration wizard | The app has no Lead Ads use case; a config can only request permissions a use case holds | App Dashboard → Use cases → add "Capture & manage ad leads with Marketing API", then customize its permissions |
+| Test lead arrives minutes late | The test app's webhook doesn't subscribe `leadgen`, so only the reconcile sweep picks it up | App webhook settings for the `page` object |
+| Other connections (WhatsApp, Instagram, Messenger) lost permissions after Lead Ads setup | Someone used "Get Token" on a use case's Tools page, which re-grants only the ticked permissions | `GET /debug_token` on the affected tokens; reconnect |
 | Old leads can't be fetched | Leads are only retrievable for 90 days | Reconcile more often than that |
 | Other Page features broke after connecting leads | `subscribed_fields` overwritten | Read the list, merge `leadgen`, write it back |
 | Duplicate leads | Webhook retries plus a sheet import both creating leads; no unique key on the leadgen id | Unique on leadgen id; upsert |

@@ -46,7 +46,7 @@ our instagram_business_basic review was rejected twice, what's wrong?
 
 ## Examples
 
-[`examples/`](examples) has four pieces of deliberately buggy integration code (a WhatsApp webhook, an Embedded Signup connect flow, a Conversions API sender, a Lead Ads webhook), each with the symptom a user would report and an answer key, plus [eight no-code use cases](examples/use-cases.md): error 131037, replies not arriving, works-for-us-fails-for-clients, App Review rejections, leads that stopped, a rising WhatsApp bill, double-counted conversions and retired Messenger tags.
+[`examples/`](examples) has four pieces of deliberately buggy integration code (a WhatsApp webhook, an Embedded Signup connect flow, a Conversions API sender, a Lead Ads webhook), each with the symptom a user would report and an answer key, plus [nine no-code use cases](examples/use-cases.md): error 131037, replies not arriving, works-for-us-fails-for-clients, App Review rejections, leads that stopped, a rising WhatsApp bill, double-counted conversions, retired Messenger tags and a Lead Ads connect that finds 0 forms.
 
 ```
 /meta-business review examples/whatsapp-webhook/webhook.js — customers' button taps never reach us
@@ -85,7 +85,7 @@ Structure checks, free and fast (Node 20+, no dependencies): manifests, frontmat
 npm test
 ```
 
-Behaviour evals with `claude plugin eval` (Claude Code 2.1.269+): 12 cases in [`evals/`](evals), one per use case and per code example. Each checks that the skill fired, has an LLM judge score the answer against the answer key, and checks for the facts a correct answer must state. A case costs roughly $0.10 to $0.25 per run.
+Behaviour evals with `claude plugin eval` (Claude Code 2.1.269+): 13 cases in [`evals/`](evals), one per use case and per code example. Each checks that the skill fired, has an LLM judge score the answer against the answer key, and checks for the facts a correct answer must state. A case costs roughly $0.10 to $0.25 per run.
 
 ```bash
 claude plugin eval .                                  # all cases, with and without the plugin
