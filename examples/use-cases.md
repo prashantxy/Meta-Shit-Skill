@@ -75,3 +75,13 @@ A good answer:
 A good answer:
 - Says Meta retired `POST_PURCHASE_UPDATE`, `ACCOUNT_UPDATE` and `CONFIRMED_EVENT_UPDATE` on 27 April 2026; only Human Agent remains as a tag.
 - Points to Utility Messages or One-Time Notifications for this use, or replying inside the 24-hour window.
+
+## 9. Lead Ads connect shows 0 forms on every Page
+
+> **Ask:** "We're adding direct Lead Ads to our CRM. `leads_retrieval` wasn't in the Facebook Login for Business config wizard, so we left it out. Now Connect works but every Page shows 0 forms."
+
+A good answer:
+- Says a login config can only request permissions one of the app's use cases holds: add the "Capture & manage ad leads with Marketing API" use case, customize its permissions, then make a new config.
+- Says reading `leadgen_forms` needs `pages_manage_ads` (Graph error #200 otherwise), so 0 forms is a missing permission, not Leads Access.
+- Notes Standard Access ("Ready for testing") is enough for people with a role on the app; App Review for Advanced Access only matters for clients.
+- Warns against editing existing configs or using "Get Token" on the use case's Tools page on a shared app.

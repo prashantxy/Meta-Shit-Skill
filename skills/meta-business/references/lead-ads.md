@@ -19,6 +19,19 @@ A good order is the sheet path first, then the direct path: businesses get leads
 - Full lead and ad-level data: `ads_management`, `leads_retrieval`, `pages_show_list`, `pages_read_engagement`, `pages_manage_ads`.
 - The token must belong to someone who can **advertise** on the Page (the ADVERTISE task) and on the ad account. A Page admin with no advertiser task on the ad account is a common cause of fetch errors.
 - Webhooks need a long-lived Page token and your app installed on the Page.
+- Listing a Page's forms (`GET /{page-id}/leadgen_forms`) needs `pages_manage_ads`. Without it Graph returns error #200 and every Page shows 0 forms, which looks like a Leads Access problem but isn't. Request it in the login config, in your code's scope list and in App Review, and make the error name the permission that was not granted.
+
+### App dashboard setup
+
+Apps on the use-case dashboard can only request permissions that one of their use cases holds. If the app was built for messaging or ads, `leads_retrieval` won't even appear in the Facebook Login for Business configuration wizard.
+
+1. App Dashboard → **Use cases** → **Add use cases** → "Capture & manage ad leads with Marketing API". Adding it leaves the other use cases alone.
+2. On its card: **Customize** → **Permissions** → add `leads_retrieval`, `pages_manage_metadata`, `pages_show_list`, `pages_read_engagement`, `pages_manage_ads`. Leave the ones other use cases already added.
+3. Each shows **Ready for testing** (Standard Access). That's enough for anyone with a role on the app, which covers local testing and the App Review screencast. Advanced Access through App Review is only needed for businesses with no role on the app.
+4. Create a new login configuration for Lead Ads (**Create configuration**, not from a template; never edit an existing one that other flows use). Choose the General login variation and a **user access token**. Keep a separate configuration for connecting a CAPI dataset (`ads_management`, `business_management`). One app per environment means one set of configs per environment.
+5. In the Products step, leave Meta's own "Conversions API" product unticked if your code sends CAPI itself. It can't be changed after the config is created.
+
+On a shared app, only add: never remove or edit an existing use case, permission, config or webhook field. **Don't click "Get Token" on a use case's Tools page.** It re-grants the app only the ticked permissions for that account, which can cut off the WhatsApp, Instagram and Messenger connections that account already made.
 
 ### Connecting a Page
 
@@ -42,6 +55,20 @@ A good order is the sheet path first, then the direct path: businesses get leads
 ### Testing
 
 Use Meta's [Lead Ads Testing Tool](https://developers.facebook.com/tools/lead-ads-testing) to create test leads on a Page you admin. It doesn't work while the app is in development mode. It allows one test lead per form (delete it to create another); test leads are organic, not tied to an ad, and the tool's Track Status shows whether delivery to your webhook succeeded, with an error code. Run your webhook behind a tunnel (ngrok or similar) to test locally.
+
+- **Test on your own Page.** Use a Page your team owns with a published form and no ad attached (don't click Boost). Never test on a client's Page.
+- **The popup lists every Page the person manages**, including other companies' Pages. Connect only the one you mean to test.
+- **Local login needs a public domain.** Facebook Login won't open on `localhost`. Add the tunnel domain to the test app's App domains and JS SDK allowed domains, and to your framework's allowed dev origins. A Google OAuth client usually rejects the tunnel's redirect URI too; sign in another way locally rather than editing a shared OAuth client.
+- **A test lead that arrives late isn't always a bug.** If the test app's webhook doesn't subscribe `leadgen`, the lead only comes in through the reconcile sweep. Know which path you're testing.
+- **Keep local overrides out of commits.** Tunnel URLs, forced feature flags and dev-server config belong in local env files.
+
+### Rolling out
+
+- Ship the code behind a feature flag, and check the flag is evaluated the same way on the frontend and the backend. Target on properties both actually send (for example a workspace id). An email condition reads as off on a backend that doesn't send email. In most flag tools a flag that doesn't exist reads as off.
+- Gate everything client-facing, including live lead streams: a stream left ungated opens for every user of the page.
+- Frontend public env values (login config ids, app id) are usually baked in at build time. Set them per environment before the deploy, or redeploy after. Never put staging ids in production.
+- Turn the flag on for staging first and run the whole loop: connect Page → test lead → connect dataset → change a stage → event received by Meta.
+- Before App Review, do one real connect on production so `leads_retrieval` and `pages_manage_ads` show API calls. The screencast only needs Connect → permission popup → pick the Page → forms load → test lead appears in the CRM. CAPI sends that only use already-approved permissions need no review.
 
 ## Sheet import
 
@@ -71,6 +98,8 @@ Push new leads to the open CRM page (for example pub/sub feeding server-sent eve
 - [Retrieving leads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/retrieving): single and bulk retrieval, filtering, permissions, leads access.
 - [Testing and troubleshooting](https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/testing-troubleshooting): the testing tool and delivery debugging.
 - [Lead Ads Testing Tool](https://developers.facebook.com/tools/lead-ads-testing).
+- [Facebook Login for Business](https://developers.facebook.com/docs/facebook-login/facebook-login-for-business): configurations and `config_id`.
+- [Access levels](https://developers.facebook.com/docs/graph-api/overview/access-levels): Standard vs Advanced.
 - [Download leads (Help Center)](https://www.facebook.com/business/help/734933888443065): 90-day availability.
 - [Leads access permissions (Help Center)](https://www.facebook.com/business/help/540596413257598): assigning CRMs.
 - [How to find the lead id](https://developers.facebook.com/documentation/ads-commerce/conversions-api/conversion-leads-integration/how-to-find-the-lead-id): lead id format and the export's leading label.
